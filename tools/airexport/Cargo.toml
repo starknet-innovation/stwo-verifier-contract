@@ -1,0 +1,16 @@
+[package]
+name = "airexport"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Exports stwo-cairo AIR components as constraint programs for the on-chain interpreter."
+
+# Pinned to the same stwo-cairo revision as vendor/stwo-cairo (scripts/vendor-upstream.sh) and to
+# the stwo revision that stwo-cairo uses.
+[dependencies]
+cairo-air = { git = "https://github.com/starkware-libs/stwo-cairo", rev = "2b1fb4ded5496fb2db4e8261cd5ee5ef6b710839" }
+stwo-cairo-common = { git = "https://github.com/starkware-libs/stwo-cairo", rev = "2b1fb4ded5496fb2db4e8261cd5ee5ef6b710839" }
+stwo = { git = "https://github.com/starkware-libs/stwo", rev = "7b211edd" }
+stwo-constraint-framework = { git = "https://github.com/starkware-libs/stwo", rev = "7b211edd", features = ["prover"] }
+rand = "0.9"
+serde_json = "1"

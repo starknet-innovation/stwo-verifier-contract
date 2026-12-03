@@ -1,0 +1,69 @@
+[package]
+name = "stwo_verifier_contract"
+version = "0.1.0"
+edition = "2024_07"
+
+# See more keys and their definitions at https://docs.swmansion.com/scarb/docs/reference/manifest.html
+
+[dependencies]
+starknet = "2.22.0"
+bounded_int = { path = "vendor/stwo-cairo/crates/bounded_int" }
+stwo_cairo_air = { path = "vendor/stwo-cairo/crates/cairo_air" }
+stwo_verifier_core = { path = "vendor/stwo-cairo/crates/verifier_core" }
+stwo_constraint_framework = { path = "vendor/stwo-cairo/crates/constraint_framework" }
+stwo_verifier_utils = { path = "vendor/stwo-cairo/crates/verifier_utils" }
+
+[dev-dependencies]
+snforge_std = "0.65.0"
+assert_macros = "2.22.0"
+
+# The library target lets tools/planner depend on this package; it writes no artifacts.
+[lib]
+sierra = false
+
+[[target.starknet-contract]]
+sierra = true
+casm = true
+
+[scripts]
+test = "snforge test"
+
+[tool.scarb]
+allow-prebuilt-plugins = ["snforge_std"]
+
+# Visit https://foundry-rs.github.io/starknet-foundry/appendix/scarb-toml.html for more information
+
+# Tests verify whole proofs, far past snforge's default step budget. This is the budget of a
+# single test run, not a Starknet limit (those are checked per call in test_contract_e2e).
+[tool.snforge]
+max_n_steps = 4000000000
+
+# [tool.snforge]                                             # Define `snforge` tool section
+# exit_first = true                                          # Stop tests execution immediately upon the first failure
+# fuzzer_runs = 1234                                         # Number of runs of the random fuzzer
+# fuzzer_seed = 1111                                         # Seed for the random fuzzer
+
+# [[tool.snforge.fork]]                                      # Used for fork testing
+# name = "SOME_NAME"                                         # Fork name
+# url = "http://your.rpc.url"                                # Url of the RPC provider
+# block_id.tag = "latest"                                    # Block to fork from (block tag)
+
+# [[tool.snforge.fork]]
+# name = "SOME_SECOND_NAME"
+# url = "http://your.second.rpc.url"                         
+# block_id.number = "123"                                    # Block to fork from (block number)
+
+# [[tool.snforge.fork]]
+# name = "SOME_THIRD_NAME"
+# url = "http://your.third.rpc.url"
+# block_id.hash = "0x123"                                    # Block to fork from (block hash)
+
+# [profile.dev.cairo]                                        # Configure Cairo compiler
+# unstable-add-statements-code-locations-debug-info = true   # Should be used if you want to use coverage
+# unstable-add-statements-functions-debug-info = true        # Should be used if you want to use coverage/profiler
+# inlining-strategy = "avoid"                                # Should be used if you want to use coverage
+
+# [features]                                                 # Used for conditional compilation
+# enable_for_tests = []                                      # Feature name and list of other features that should be enabled with it
+
+

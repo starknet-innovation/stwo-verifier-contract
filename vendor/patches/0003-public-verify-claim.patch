@@ -1,0 +1,13 @@
+diff -ru a/cairo_air/src/lib.cairo b/cairo_air/src/lib.cairo
+--- a/cairo_air/src/lib.cairo	2026-11-27 22:27:49
++++ b/cairo_air/src/lib.cairo	2026-11-27 22:27:50
+@@ -262,7 +262,8 @@
+ /// # Panics
+ ///
+ /// Panics if the claim is invalid.
+-fn verify_claim(claim: @CairoClaim) {
++// Patched: public, so the split verifier can check the claim in its own first step.
++pub fn verify_claim(claim: @CairoClaim) {
+     let PublicData {
+         public_memory: PublicMemory {
+             program, public_segments, output: _, safe_call_ids: _safe_call_ids,

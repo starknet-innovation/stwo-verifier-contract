@@ -1,0 +1,16 @@
+[package]
+name = "circuitexport"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Exports the stwo-circuits circuit AIR components as constraint programs for the on-chain interpreter."
+
+# Pinned to the proving monorepo revision that stwo-zig ports and whose `stwo_circuit_verifier`
+# the contract is tested against.
+[dependencies]
+circuit-prover = { git = "https://github.com/starkware-libs/proving", rev = "5a7c5ede4299c91a61df19a07cba4f7502c14230" }
+circuit-verifier = { git = "https://github.com/starkware-libs/proving", rev = "5a7c5ede4299c91a61df19a07cba4f7502c14230" }
+circuit-common = { git = "https://github.com/starkware-libs/proving", rev = "5a7c5ede4299c91a61df19a07cba4f7502c14230" }
+stwo = { git = "https://github.com/starkware-libs/proving", rev = "5a7c5ede4299c91a61df19a07cba4f7502c14230" }
+stwo-constraint-framework = { git = "https://github.com/starkware-libs/proving", rev = "5a7c5ede4299c91a61df19a07cba4f7502c14230", features = ["prover"] }
+serde_json = "1"

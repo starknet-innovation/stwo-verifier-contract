@@ -1,0 +1,34 @@
+diff -ru a/cairo_air/src/features_check.cairo b/cairo_air/src/features_check.cairo
+--- a/cairo_air/src/features_check.cairo	2026-11-27 22:22:24
++++ b/cairo_air/src/features_check.cairo	2026-11-27 22:22:24
+@@ -13,8 +13,8 @@
+ //! one of them is redundant, however, they mean different things, and it is possible that in the
+ //! future they won't be mutually exclusive.
+ //! This module checks that the given features set is valid.
+-#[cfg(not(or(feature: "qm31_opcode", feature: "poseidon252_verifier")))]
+-compile_error!("Either 'qm31_opcode' or 'poseidon252_verifier' feature must be enabled");
++// Patched for Starknet contracts: with neither feature, the verifier uses Blake2s with QM31
++// arithmetic in plain Cairo (the QM31 libfuncs are not allowed on Starknet).
+ #[cfg(and(feature: "qm31_opcode", feature: "poseidon252_verifier"))]
+ compile_error!("'qm31_opcode' and 'poseidon252_verifier' can not be enabled at the same time");
+ #[cfg(and(feature: "blake_outputs_packing", feature: "poseidon252_verifier"))]
+diff -ru a/verifier_core/src/channel/blake2s.cairo b/verifier_core/src/channel/blake2s.cairo
+--- a/verifier_core/src/channel/blake2s.cairo	2026-11-27 22:22:24
++++ b/verifier_core/src/channel/blake2s.cairo	2026-11-27 22:22:24
+@@ -23,11 +23,13 @@
+ /// A channel with Blake2s hash as the non-interactive random oracle.
+ /// By convention, at the end of every `mix_*` function we reset the number of draws `n_draws`
+ /// to zero. Every draw of 8 words increments `n_draws` by one.
+-#[derive(Drop)]
++// Patched: public fields and Serde, so that the channel state can be carried between
++// Starknet transactions.
++#[derive(Drop, Copy, Serde, PartialEq, Debug)]
+ pub struct Blake2sChannel {
+-    digest: Blake2sHash,
++    pub digest: Blake2sHash,
+     /// Number of consecutive draws since the last value was mixed into the channel.
+-    n_draws: usize,
++    pub n_draws: usize,
+ }
+ 
+ pub fn new_channel(digest: Blake2sHash) -> Blake2sChannel {

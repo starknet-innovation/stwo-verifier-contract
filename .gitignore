@@ -1,0 +1,14 @@
+target
+.snfoundry_cache/
+snfoundry_trace/
+coverage/
+profile/
+tools/airexport/target/
+tools/planner/target/
+__pycache__/
+tools/circuitexport/target/
+.env*
+*.pem
+*.key
+.cairo-swarm-audit/
+.audit-*/
